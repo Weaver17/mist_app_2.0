@@ -21,7 +21,7 @@ interface UserContextType {
     signUp: (
         { name, email, image }: TNewUser,
         password: string,
-        confirmPassword: string
+        confirmPassword: string,
     ) => Promise<void>;
     login: (user: TSignInSchema) => Promise<void>;
     logout: () => void;
@@ -51,14 +51,14 @@ export function UserProvider({
         async (
             { name, email, image }: TNewUser,
             password: string,
-            confirmPassword: string
+            confirmPassword: string,
         ) => {
             setIsLoading(true);
             try {
                 await createUser(
                     { name, email, image },
                     password,
-                    confirmPassword
+                    confirmPassword,
                 );
             } catch (error) {
                 console.error(error);
@@ -67,7 +67,7 @@ export function UserProvider({
                 setIsLoading(false);
             }
         },
-        []
+        [],
     );
 
     const login = async (user: TSignInSchema) => {
@@ -133,7 +133,7 @@ export function UserProvider({
                 setIsLoading(false);
             }
         },
-        [currentUser]
+        [currentUser],
     );
 
     const saveGame = useCallback(
@@ -151,7 +151,7 @@ export function UserProvider({
                 setIsLoading(false);
             }
         },
-        [currentUser]
+        [currentUser],
     );
 
     const unsaveGame = useCallback(
@@ -162,7 +162,7 @@ export function UserProvider({
                     throw Error("Must be logged in to unsave game");
                 }
                 setSavedGames((prevSavedGames) =>
-                    prevSavedGames.filter((game) => game.id !== gameId)
+                    prevSavedGames.filter((game) => game.id !== gameId),
                 );
             } catch (error) {
                 console.error(error);
@@ -171,7 +171,7 @@ export function UserProvider({
                 setIsLoading(false);
             }
         },
-        [currentUser]
+        [currentUser],
     );
 
     const getSavedGames = useCallback(async (currentUser: User) => {
@@ -188,7 +188,7 @@ export function UserProvider({
         (gameId: number) => {
             return savedGames.some((game) => game.id === gameId);
         },
-        [savedGames]
+        [savedGames],
     );
 
     const values = useMemo(
@@ -218,7 +218,7 @@ export function UserProvider({
             currentUser,
             isLoading,
             isLoggedIn,
-        ]
+        ],
     );
 
     return (

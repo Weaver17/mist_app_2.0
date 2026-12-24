@@ -162,7 +162,7 @@ function GamePage() {
                                         <Button
                                             size="sm"
                                             variant="outline_plain"
-                                            className="p-0! px-1.5! border-none! bg-transparent! opacity-50 hover:opacity-100! shadow-none!  dark:bg-zinc-300!  dark:hover:opacity-100"
+                                            className="p-0! px-1.5! border-none! bg-transparent! opacity-50 hover:opacity-100! shadow-none!  dark:bg-transparent! dark:hover:opacity-100"
                                             onClick={() =>
                                                 onSaveGameClick(game)
                                             }
@@ -174,6 +174,19 @@ function GamePage() {
                                                         : images.save
                                                 }
                                                 alt="save icon"
+                                                className="block dark:hidden"
+                                                width={18}
+                                                height={18}
+                                                priority
+                                            />
+                                            <Image
+                                                src={
+                                                    isGameSaved(game.id)
+                                                        ? images.checkmark
+                                                        : images.saveGray
+                                                }
+                                                alt="save icon"
+                                                className="hidden dark:block"
                                                 width={18}
                                                 height={18}
                                                 priority
@@ -183,12 +196,21 @@ function GamePage() {
                                         <Button
                                             size="sm"
                                             variant="outline_plain"
-                                            className="p-0! px-1.5! border-none! bg-transparent! opacity-50 hover:opacity-100! shadow-none!  dark:bg-zinc-300!  dark:hover:opacity-100"
+                                            className="p-0! px-1.5! border-none! bg-transparent! opacity-50 hover:opacity-100! shadow-none!  dark:bg-transparent! dark:hover:opacity-100"
                                             disabled
                                         >
                                             <Image
                                                 src={images.save}
                                                 alt="save icon"
+                                                className="block dark:hidden"
+                                                width={18}
+                                                height={18}
+                                                priority
+                                            />
+                                            <Image
+                                                src={images.saveGray}
+                                                alt="save icon"
+                                                className="hidden dark:block"
                                                 width={18}
                                                 height={18}
                                                 priority
